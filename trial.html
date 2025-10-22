@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Essai gratuit - VoxAssist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-slate-950 via-purple-950 to-slate-950 text-white">
+    <header class="py-8 px-6 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-2 rounded-lg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12 1.05.36 2.07.7 3.03a2 2 0 0 1-.45 2.11L9.91 10.09a15.05 15.05 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.11-.45c.96.34 1.98.58 3.03.7A2 2 0 0 1 22 16.92z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="text-2xl font-bold">VoxAssist</span>
+        </div>
+        <nav class="hidden md:flex gap-6 text-slate-300"><a href="index.html" class="hover:text-purple-400">Accueil</a><a href="start.html" class="hover:text-purple-400">Démarrer</a><a href="demo.html" class="hover:text-purple-400">Démo</a></nav>
+      </div>
+    </header>
+
+    <main class="py-20 px-6">
+      <div class="max-w-3xl mx-auto bg-slate-900/60 p-10 rounded-3xl border border-slate-800">
+        <h1 class="text-3xl font-bold mb-2">14 jours d'essai gratuit</h1>
+        <p class="text-slate-300 mb-6">Aucun engagement. Entrez vos informations et lancez votre essai en quelques minutes.</p>
+
+        <!-- Replace FORM_ACTION with your Formspree endpoint or leave as default placeholder -->
+        <form id="trial-form" class="space-y-4" method="POST" action="https://formspree.io/f/your-form-id">
+          <input type="hidden" name="_subject" value="Nouvel essai gratuit VoxAssist">
+          <div>
+            <label class="text-sm text-slate-300">Nom de l'entreprise</label>
+            <input name="company" required class="w-full mt-1 p-3 rounded-lg bg-slate-800 border border-slate-700" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Email</label>
+            <input name="email" type="email" required class="w-full mt-1 p-3 rounded-lg bg-slate-800 border border-slate-700" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Numéro de téléphone</label>
+            <input name="phone" type="tel" class="w-full mt-1 p-3 rounded-lg bg-slate-800 border border-slate-700" />
+          </div>
+
+          <div class="flex gap-4 items-center">
+            <button id="trial-submit" data-cta="cta-trial-submit" type="submit" aria-label="Démarrer l'essai gratuit" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-semibold">Démarrer l'essai</button>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-purple-400">Retour</a>
+          </div>
+
+          <p id="trial-msg" class="text-sm text-green-400 hidden">Merci ! Un email de confirmation va arriver.</p>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const form = document.getElementById('trial-form');
+        const submit = document.getElementById('trial-submit');
+        const msgEl = document.getElementById('trial-msg');
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          submit.classList.add('btn-loading');
+          submit.setAttribute('disabled', 'true');
+          const loader = document.createElement('span');
+          loader.className = 'loader-inline';
+          submit.appendChild(loader);
+
+          const action = form.getAttribute('action') || '';
+          const formData = new FormData(form);
+
+          // try real POST to Formspree (replace action with your endpoint)
+          if (action && action.includes('formspree.io')) {
+            try {
+              const resp = await fetch(action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+              if (resp.ok) {
+                msgEl.classList.remove('hidden');
+                msgEl.textContent = 'Merci ! Votre essai gratuit est activé. Vérifiez votre email.';
+                form.reset();
+              } else {
+                const json = await resp.json().catch(() => ({}));
+                msgEl.classList.remove('hidden');
+                msgEl.textContent = json.error || "Erreur lors de l'envoi. Veuillez réessayer.";
+              }
+            } catch (err) {
+              msgEl.classList.remove('hidden');
+              msgEl.textContent = 'Impossible de contacter le serveur. Vérifiez votre connexion.';
+            }
+          } else {
+            // fallback simulated behaviour when no real endpoint provided
+            await new Promise(r => setTimeout(r, 900));
+            msgEl.classList.remove('hidden');
+            msgEl.textContent = 'Merci ! Votre essai gratuit est activé. Vérifiez votre email.';
+            form.reset();
+          }
+
+          submit.classList.remove('btn-loading');
+          submit.removeAttribute('disabled');
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        });
+      })();
+    </script>
+
+    <footer class="py-8 text-center text-slate-400">© 2025 VoxAssist</footer>
+
+    <!-- back to top -->
+    <button id="back-to-top" class="hidden fixed bottom-6 right-6 bg-purple-600 hover:bg-purple-500 text-white p-3 rounded-full shadow-lg focus:outline-none" aria-label="Retour en haut">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 15l6-6 6 6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Démarrer - VoxAssist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-slate-950 via-purple-950 to-slate-950 text-white">
+    <header class="py-8 px-6 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-2 rounded-lg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12 1.05.36 2.07.7 3.03a2 2 0 0 1-.45 2.11L9.91 10.09a15.05 15.05 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.11-.45c.96.34 1.98.58 3.03.7A2 2 0 0 1 22 16.92z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="text-2xl font-bold">VoxAssist</span>
+        </div>
+        <nav class="hidden md:flex gap-6 text-slate-300"><a href="index.html" class="hover:text-purple-400">Accueil</a><a href="trial.html" class="hover:text-purple-400">Essai gratuit</a><a href="demo.html" class="hover:text-purple-400">Démo</a></nav>
+      </div>
+    </header>
+
+    <main class="py-20 px-6">
+      <div class="max-w-4xl mx-auto bg-slate-900/60 p-12 rounded-3xl border border-slate-800">
+        <h1 class="text-4xl font-bold mb-4">Démarrer avec VoxAssist</h1>
+        <p class="text-slate-300 mb-6">Choisissez votre plan et commencez l'intégration en quelques minutes. Nous guidons chaque étape.</p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-slate-800 p-6 rounded-xl border border-slate-700 text-center">
+            <h3 class="font-bold text-xl mb-2">Starter</h3>
+            <p class="text-slate-300 mb-4">89€/mois · 100 appels/mois</p>
+            <a href="trial.html" class="inline-block px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg">Essayer Starter</a>
+          </article>
+
+          <article class="bg-gradient-to-r from-purple-600 to-pink-600 p-6 rounded-xl border border-purple-500 shadow-lg text-center">
+            <h3 class="font-bold text-xl mb-2">Business</h3>
+            <p class="text-white mb-4">149€/mois · Appels illimités</p>
+            <a href="trial.html" class="inline-block px-6 py-3 bg-white text-purple-700 rounded-lg font-semibold">Démarrer Business</a>
+          </article>
+
+          <article class="bg-slate-800 p-6 rounded-xl border border-slate-700 text-center">
+            <h3 class="font-bold text-xl mb-2">Enterprise</h3>
+            <p class="text-slate-300 mb-4">Sur-mesure · Contactez-nous</p>
+            <a href="mailto:contact@voxassist.example" class="inline-block px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg">Contacter</a>
+          </article>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="index.html" class="text-sm text-slate-400 hover:text-purple-400">Retour à l'accueil</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-8 text-center text-slate-400">© 2025 VoxAssist</footer>
+
+    <!-- back to top -->
+    <button id="back-to-top" class="hidden fixed bottom-6 right-6 bg-purple-600 hover:bg-purple-500 text-white p-3 rounded-full shadow-lg focus:outline-none" aria-label="Retour en haut">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 15l6-6 6 6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </body>
+</html>
