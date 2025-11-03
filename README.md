@@ -71,6 +71,35 @@ python -m http.server 8000
 - Comportement : le formulaire essaie un `fetch()` POST avec `Accept: application/json` (Formspree retourne JSON lorsque cette en-tête est présente). Si la requête réussit, le message de confirmation est affiché.
 - Fallback : si `action` ne contient pas `formspree.io`, le script fait une simulation locale (utile pour le dev sans backend).
 
+### Lancer avec Node / npm (optionnel)
+
+Si vous préférez lancer un petit serveur via npm :
+
+1. Assurez-vous d'avoir Node.js et npm installés.
+2. Exécutez dans le dossier du projet :
+
+```powershell
+# lance un serveur rapide via npx (pas d'installation globale nécessaire)
+npm run dev
+```
+
+Le script `dev` utilise `npx live-server` et ouvrira automatiquement `index.html` sur le port 5173.
+
+Si vous préférez installer la dépendance localement et l'utiliser ensuite :
+
+```powershell
+npm install --save-dev live-server
+npm run dev
+```
+
+Ou utilisez le serveur HTTP simple :
+
+```powershell
+npm run serve
+```
+
+Remarque : si `npm run dev` échoue parce que `package.json` est manquant, j'ai ajouté un `package.json` minimal au dépôt. Si vous voulez que j'installe aussi les dépendances pour vous (ex: `live-server`), dites-moi et je vous écrirai la commande exacte à exécuter ou je peux l'exécuter si vous me donnez l'autorisation d'exécuter des commandes dans votre environnement.
+
 ---
 
 ## Analytics

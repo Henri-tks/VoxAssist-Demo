@@ -1,0 +1,12 @@
+{
+  "name": "voxassist-demo",
+  "version": "1.0.0",
+  "description": "Landing page demo for VoxAssist - static site",
+  "private": true,
+  "scripts": {
+    "dev": "npx live-server --port=5173 --open=./index.html",
+    "serve": "npx http-server ./ -p 8000"
+  },
+  "author": "",
+  "license": "MIT"
+}
